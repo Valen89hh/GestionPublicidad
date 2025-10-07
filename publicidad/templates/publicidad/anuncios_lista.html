@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Anuncios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <div class="max-w-5xl mx-auto mt-10 bg-white shadow-md rounded-lg p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-blue-700">Anuncios</h1>
+            <a href="{% url 'crear_anuncio' %}" 
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+               Nuevo Anuncio
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="px-4 py-2 text-left">Título</th>
+                        <th class="px-4 py-2 text-left">Campaña</th>
+                        <th class="px-4 py-2 text-left">Fecha Publicación</th>
+                        <th class="px-4 py-2 text-left">Imagen</th>
+                        <th class="px-4 py-2 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in anuncios %}
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="px-4 py-2">{{ a.titulo }}</td>
+                        <td class="px-4 py-2">{{ a.campaña.nombre }}</td>
+                        <td class="px-4 py-2">{{ a.fecha_publicacion }}</td>
+                        <td class="px-4 py-2">
+                            {% if a.imagen %}
+                                <img src="{{ a.imagen.url }}" alt="Imagen" class="w-24 h-16 object-cover rounded-md border">
+                            {% else %}
+                                <span class="text-gray-400 italic">Sin imagen</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-2 text-center">
+                            <a href="{% url 'editar_anuncio' a.id %}" 
+                               class="text-blue-600 hover:underline">Editar</a>
+                            <span class="mx-2 text-gray-400">|</span>
+                            <a href="{% url 'eliminar_anuncio' a.id %}" 
+                               class="text-red-600 hover:underline">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500 italic">
+                            No hay anuncios registrados
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="{% url 'lista_campañas' %}" 
+               class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg transition">
+               ⬅️ Ver Campañas
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Campañas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="max-w-6xl mx-auto p-6">
+        <header class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-blue-700">Campañas</h1>
+            <a href="{% url 'crear_campaña' %}" 
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                Nueva Campaña
+            </a>
+        </header>
+
+        <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="px-4 py-3">Nombre</th>
+                        <th class="px-4 py-3">Fecha Inicio</th>
+                        <th class="px-4 py-3">Fecha Fin</th>
+                        <th class="px-4 py-3">Imagen</th>
+                        <th class="px-4 py-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in campañas %}
+                    <tr class="border-b hover:bg-gray-100">
+                        <td class="px-4 py-3 font-medium">{{ c.nombre }}</td>
+                        <td class="px-4 py-3">{{ c.fecha_inicio }}</td>
+                        <td class="px-4 py-3">{{ c.fecha_fin }}</td>
+                        <td class="px-4 py-3">
+                            {% if c.imagen %}
+                                <img src="{{ c.imagen.url }}" alt="Imagen" class="w-20 h-20 object-cover rounded-lg shadow">
+                            {% else %}
+                                <span class="text-gray-400 italic">Sin imagen</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-3 text-center">
+                            <a href="{% url 'editar_campaña' c.id %}" 
+                               class="text-blue-600 hover:underline">Editar</a>
+                            <span class="mx-2 text-gray-400">|</span>
+                            <a href="{% url 'eliminar_campaña' c.id %}" 
+                               class="text-red-600 hover:underline">Eliminar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                            No hay campañas registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-6 text-center">
+            <a href="{% url 'lista_anuncios' %}" 
+               class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg transition">
+               📢 Ver Anuncios
+            </a>
+        </div>
+    </div>
+</body>
+</html>
